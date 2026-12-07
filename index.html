@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23101412'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f2c14e'/%3E%3C/svg%3E" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PARTY SET 10 — ten four-player board games</title>
+<meta name="description" content="PARTY SET 10: ten original four-player board games with coins, stars, shops and a minigame every round." />
+<style>
+  :root { --bg:#0c110f; --card:#151d19; --line:#26332c; --ink:#e7ece7; --muted:#86958c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(circle at 50% 0%,#16211c,#0b100e 70%); color:var(--ink);
+         font:15px/1.5 "Segoe UI",Inter,system-ui,sans-serif; padding:28px 22px 60px; }
+  header { max-width:1180px; margin:0 auto 22px; }
+  h1 { margin:0; font-size:24px; letter-spacing:.16em; }
+  p { margin:6px 0 0; color:var(--muted); max-width:70ch; }
+  input { margin-top:16px; width:min(420px,100%); padding:10px 12px; border-radius:8px;
+          border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; }
+  .grid { max-width:1180px; margin:0 auto; display:grid; gap:10px;
+          grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); }
+  .card { display:flex; flex-direction:column; gap:4px; padding:12px 14px; text-decoration:none;
+          color:var(--ink); background:var(--card); border:1px solid var(--line);
+          border-left:4px solid var(--a); border-radius:10px; }
+  .card:hover { border-color:var(--b); transform:translateY(-1px); }
+  .name { font-weight:700; letter-spacing:.08em; color:var(--b); }
+  .meta { font-size:11px; color:var(--muted); font-family:ui-monospace,monospace; }
+  .mini { font-size:11px; color:var(--a); }
+  footer { max-width:1180px; margin:28px auto 0; font-size:11px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>PARTY SET 10</h1>
+  <p>10 original four-player board games: dice, coins, stars, shops, items and a
+     minigame every round. Each game is a self-contained static site in its own folder.</p>
+  <input id="q" placeholder="Filter by name or board…" />
+</header>
+<div class="grid" id="grid"><a class="card" href="./tidal-circuit/" style="--a:#d4763e;--b:#e8c547">
+  <span class="name">TIDAL CIRCUIT</span>
+  <span class="meta">Tidal Hourglass · 37 spaces · 11 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./tidal-gala/" style="--a:#b4563e;--b:#e8c547">
+  <span class="name">TIDAL GALA</span>
+  <span class="meta">Tidal Hourglass · 52 spaces · 11 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./tidal-parade/" style="--a:#b4563e;--b:#e8c547">
+  <span class="name">TIDAL PARADE</span>
+  <span class="meta">Tidal Hourglass · 40 spaces · 11 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./tidal-party/" style="--a:#c96a8a;--b:#f2a53d">
+  <span class="name">TIDAL PARTY</span>
+  <span class="meta">Tidal Hourglass · 43 spaces · 11 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./tidal-rally/" style="--a:#c96a8a;--b:#f2a53d">
+  <span class="name">TIDAL RALLY</span>
+  <span class="meta">Tidal Hourglass · 34 spaces · 11 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./vesper-circuit/" style="--a:#d4a24e;--b:#7f9bd4">
+  <span class="name">VESPER CIRCUIT</span>
+  <span class="meta">Vesper Spiral · 43 spaces · 8 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./vesper-gala/" style="--a:#e8734a;--b:#f2c14e">
+  <span class="name">VESPER GALA</span>
+  <span class="meta">Vesper Spiral · 37 spaces · 8 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./vesper-parade/" style="--a:#e8734a;--b:#f2c14e">
+  <span class="name">VESPER PARADE</span>
+  <span class="meta">Vesper Spiral · 46 spaces · 8 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./vesper-party/" style="--a:#5ab7c9;--b:#e8734a">
+  <span class="name">VESPER PARTY</span>
+  <span class="meta">Vesper Spiral · 49 spaces · 8 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./vesper-rally/" style="--a:#5ab7c9;--b:#e8734a">
+  <span class="name">VESPER RALLY</span>
+  <span class="meta">Vesper Spiral · 40 spaces · 8 rounds</span>
+  <span class="mini">7 minigames</span>
+</a></div>
+<footer>Original work. No assets, names or trade marks from any commercial party game. MIT © David Sitthideth</footer>
+<script>
+  const q = document.getElementById("q");
+  const cards = [...document.querySelectorAll(".card")];
+  q.addEventListener("input", () => {
+    const v = q.value.toLowerCase();
+    for (const c of cards) c.style.display = c.textContent.toLowerCase().includes(v) ? "" : "none";
+  });
+</script>
+</body>
+</html>
